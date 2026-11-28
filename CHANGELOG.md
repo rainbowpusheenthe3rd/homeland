@@ -1,8 +1,8 @@
 # Changelog
 
 ## Unreleased
-- The acorn dream wreath's stag beetles have two mandibles, not three.
 
+- The acorn dream wreath's stag beetles have two mandibles, not three.
 - Fixed an issue where starting a second meditation while the first one's dream wreath was still fading swapped the art in place, so the acorn wreath jumped to the ember wreath. The first wreath now fades out, then the next fades in.
 
 ## 0.5.0 (2026-11-24)
