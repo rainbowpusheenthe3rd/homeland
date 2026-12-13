@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The bar caps follow your action bar's opacity: when another addon fades the bar (Wildring rests it faint and brings it up under the mouse), the caps fade and come back with it instead of staying at full.
+
 ## 0.5.1 (2026-11-28)
 
 - The acorn dream wreath's stag beetles have two mandibles, not three.
