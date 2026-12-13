@@ -217,6 +217,12 @@ local function Own(side, cap)
     if not holder then
         holder = CreateFrame("Frame", nil, UIParent)
         holder:SetAllPoints(UIParent)
+        -- the caps are on Homeland's own frame, so they'd stay full while an addon fades Blizzard's bar (13 Dec:
+        -- Wildring rests bar 1 faint and brings it up under the mouse); they follow the bar's opacity instead
+        holder:SetScript("OnUpdate", function(self)
+            local a = MainActionBar and MainActionBar.GetAlpha and MainActionBar:GetAlpha() or 1
+            if a ~= self.barAlpha then self.barAlpha = a self:SetAlpha(a) end
+        end)
     end
     holder:SetFrameStrata(cap:GetFrameStrata())
     holder:SetFrameLevel(cap:GetFrameLevel())

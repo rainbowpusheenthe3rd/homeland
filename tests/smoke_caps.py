@@ -91,4 +91,14 @@ lua.execute("SlashCmdList.HOMELAND('caps 9')")
 assert lua.eval("own('left').alpha") == 1, "capped at 100%"
 lua.execute("SlashCmdList.HOMELAND('opacity 0')")
 assert not lua.eval("own('left').shown"), "0 hides the caps"
+# the caps follow Blizzard's bar when an addon fades it (Wildring rests bar 1 faint, 13 Dec)
+lua.execute("""
+  frames[2].SetAlpha = function(s, a) s.alpha = a end
+  barAlpha = 0.4
+  function MainActionBar:GetAlpha() return barAlpha end
+  frames[2].scripts.OnUpdate(frames[2])
+""")
+assert lua.eval("frames[2].alpha") == 0.4, "the caps take the bar's opacity"
+lua.execute("barAlpha = 1 frames[2].scripts.OnUpdate(frames[2])")
+assert lua.eval("frames[2].alpha") == 1, "and come back up with it"
 print("all checks pass;", list(lua.eval("log").values()))
